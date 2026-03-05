@@ -308,7 +308,7 @@
         </div>
 
         <button id="qr-btn" class="qr-unlock-btn" onclick="openQRModal()">
-            📜 领取宗门令牌 (扫码入群)
+            📜 领取宗门令牌
         </button>
 
         <button class="btn-restart" onclick="location.reload()" style="background:#555; margin-top:15px; font-size:16px;">🔄 重新修炼 (再测一次)</button>
@@ -320,7 +320,7 @@
     <div class="modal-content">
         <button class="modal-close" onclick="document.getElementById('qr-modal').style.display='none'">&times;</button>
         <div class="qr-image-container">
-            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAECAQIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACikzRmgBaKTNGaAFopM0ZoAWiikzQAtFJnijNAC0UlGR60ALRSZozQAtFFFABRSZpaACiikoAWikyPWigBaKSjI9aAFopM0ZoAWikzRmgBaKKKACiiigApDyKWkPSgD8gP29P28/jr8Ff2sfHXg3wZ45/sbw3pv2H7LZf2RYT+X5lhbyv88sDOcvI55Y4zgcACvAP+Ho37Tv8A0Uz/AMoGl/8AyNS/8FR/+T7Pib/3DP8A012lfun8Uvin4Y+C3gTU/GXjLU/7H8N6b5X2q9+zyz+X5kqRJ8kSs5y8iDhTjOTwCaAPwr/4ejftO/8ARTP/ACgaX/8AI1H/AA9G/ad/6KZ/5QNL/wDkav1WP/BUX9mMHB+JZz/2ANU/+RqT/h6L+zH/ANFMP/gg1T/5GoA/Kr/h6N+07/0Uz/ygaX/8jV9//wDBKT9qP4nftKH4o/8ACx/E3/CRf2L/AGX9g/0C1tfJ877X5v8AqIk3Z8qP72cbeMZOfVv+Co//ACYn8Tf+4Z/6dLSvlT/ghkcf8LsJ6D+xP/b+gD9Va/H/APYL/bz+Ovxq/ax8C+DfGfjn+2fDepfbvtVl/ZFhB5nl2FxKnzxQK4w8aHhhnGDwSK/QH4o/t6fAr4L+OtT8G+MvHB0bxJpvlfarL+yL+fy/MiSVPnigZDlJEPDHGcHBBFJ+3r8LvE/xo/ZO8c+DfBumf2z4k1P7D9ksvtEUHmeXf28r/PKyoMJG55Y4zgcACvAP+HXX7Th5/4Vnx/wBh/S//AJJr9AP2W/2o/hj+xf8AAnwz8G/jJ4m/4Q74keGvtX9q6L/Z91ffZvtF1LdQ/vrWKWF90NxE/wAjnG7BwwIAB7/+3r8UfE/wX/ZO8c+MvBup/wBjeJNM+w/ZL37PFP5fmX9vE/ySqyHKSOOVOM5HIBr8gP8Ah6L+04OB8TOP+wBpf/yNXq37Lf7LnxO/Yv8Ajt4Z+Mnxk8M/8Id8N/DX2r+1da+32t99m+0WstrD+5tZZZn3TXESfIhxuycKCR+qfwN/ak+GH7SQ1v8A4Vz4m/4SL+xfI+3/AOgXVr5PneZ5f+viTdnypPu5xt5xkZAPkH/gl3+2t8YP2kfjt4m8NfEbxf8A8JFolj4al1G3t/7Ms7XZOt1bRq+6CFGOFlcYOQc5xkAg/bz/ALa3xg/Zu+O3hnw18OfF/wDwjmh33hqLUbi3/syzut87XVzGz7p4XYfLEgwCAcZ6kk+v/wDBUT/kxP4m/wDcM/8ATpaV+qZ60AflX/w9F/Zj/wCimH/wQap/8jUf8PRf2Y/+imH/AMEGqf8AyNX6p/gfyox/un8KAPyt/wCHov7Mf/RTD/4INU/+Rq/K3/h6N+07/wBFM/8AKBpf/wAjV/QP/wAFR/8AkxP4m/8AcM/9OlpfV8A/8Esv2Kfgx+0l8CvE3iX4jeDf+Ei1ux8Sy6db3H9qXtrsgW1tpFTbBMinhpXOTknOc4AAAPAP2C/28/jr8av2sfAvg3xn45/tnw3qX277VZf2RYQeZ5dhcSp88UCuMPGh4YZxg8Eiv2r/AGo/id4n+C3wJ8T+MvBumf2z4k037L9lsvs8s/meZdxRP8kSsxwkjn5RxjJ4Br8UP+CXH/J9nwz/AO4n/wCmu7r9U/8AgqP/AMmJ/E3/ALhn/p0tKAPyr/4ejftO/wDRTP8AygaX/wDI1H/D0b9p3/opn/lA0v8A+Rq+gP8Aglj+xT8GP2kvgV4m8S/EbwZ/wkOt2PiWXTre4/tS9tdkC2ttIqbYJkU8NK5yck5znAA+wf8Ah13+zH/0TP8A8r+qf/JNAH5W/wDD0b9p3/opn/lA0v8A+Rq/VP8A4Jd/tE/EL9pH4E+JvEvxG8Qf8JFrdj4ll063uPsVta7IFtbWRU2wRop4aVzk5JzjOAAPyT/4Kj/8mJ/E3/uGf+nS0r6A/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP0s/aj+J3if4LfAnxP4y8G6Z/bPiTTfsv2Wy+zyz+Z5l3FE/yRKzHCSOfmHGMngGvxQ/4ejftO/9FM/8oGl//I1fqn/wVH/5MT+Jv/cM/wDTpaV+Vn/BLH9in4MftJfArxN4l+I3gz/hIdbsfEsunW9x/al7a7IFtbaRU2wTIp4aVzk5JznOAABg/D0b9p3/AKKZ/wCUDS//AJGo/wCHo37Tv/RTP/KBpf8A8jV+qf8Aw67/AGY/+iZ/+V/VP/kmvyt/4Kj/APJifxN/7hn/AKdLSgD4B/4ejftO/wDRTP8AygaX/wDI1H/D0b9p3/opn/lA0v8A+Rq+gP8Aglj+xT8GP2kvgV4m8S/EbwZ/wkOt2PiWXTre4/tS9tdkC2ttIqbYJkU8NK5yck5znAA+wf8Ah13+zH/0TP8A8r+qf/JNAH5W/wDD0b9p3/opn/lA0v8A+RqP+Ho37Tv/AEUz/wAoGl//ACNX6p/8Ou/2Y/8Aomf/AJX9U/8Akmvyt/4Kj/8AJifxN/7hn/p0tKAPgH/h6N+07/0Uz/ygaX/8jUf8PRv2nf8Aopn/AJQNL/8AkavoD/glj+xT8GP2kvgV4m8S/EbwZ/wkOt2PiWXTre4/tS9tdkC2ttIqbYJkU8NK5yck5znAA+wf+HXf7Mf/AETP/wAr+qf/ACTQB+Vv/D0b9p3/AKKZ/wCUDS//AJGr9U/+CXf7RPxC/aR+BPibxL8RvEH/AAkWt2PiWXTre4+xW1rsgW1tZFTrBGinhpXOTknOc4AA/JP/AIKj/wDJifxN/wC4Z/6dLSvoD/glj+2t8GP2bfgV4m8NfEbxn/wjut33iWbUbe3/ALLvbrfA1rbRq+6CF1HKyuMHJGM5yCQD9U6/ID9vT9vP46/BX9rHx14N8GeOf7G8N6b9h+y2X9kWE/l+ZYW8r/PLAznLyOeWOM4HAAr9f/8AI4r8AP8AgqP/AMn2fE3/ALhn/prtKAPVv+Ho37Tv/RTP/KBpf/yNR/w9G/ad/wCimf8AlA0v/wCRq/QP9lv9lP4Yfto/Anwz8ZPjJ4Z/4TH4keJftX9q61/aF1Y/aftF1LdQ/ubWWKF9sNxEnzpnC7TliSfAP+Co/wDyYn8Tf+4Z/wCnS0oA+Af+Ho37Tv8A0Uz/AMoGl/8AyNR/w9G/ad/6KZ/5QNL/APkav0D/AGW/2U/hh+2j8CfDPxk+Mnhn/hMfiR4l+1f2rrX9oXVj9p+0XUt1D+5tZYoX2w3ESfOmcLtOWJJ8A/4Kj/8AJifxN/7hn/p0tKAPgH/h6N+07/0Uz/ygaX/8jUf8PRv2nf8Aopn/AJQNL/8Akav0D/Zb/ZT+GH7aPwJ8M/GT4yeGf+Ex+JHiX7V/autf2hdWP2n7RdS3UP7m1lihfbDcRJ86Zwu05YknwD/gqP8A8mJ/E3/uGf8Ap0tKAPgH/h6N+07/ANFM/wDKBpf/AMjUf8PRv2nf+imf+UDS/wD5Gr9A/wBlv9lP4Yfto/Anwz8ZPjJ4Z/4TH4keJftX9q61/aF1Y/aftF1LdQ/ubWWKF9sNxEnzpnC7TliSfAP+Co//ACYn8Tf+4Z/6dLSgD4B/4ejftO/9FM/8oGl//I1H/D0b9p3/AKKZ/wCUDS//AJGr9A/2W/2U/hh+2j8CfDPxk+Mnhn/hMfiR4l+1f2rrX9oXVj9p+0XUt1D+5tZYoX2w3ESfOmcLtOWJJ8A/4Kj/APJifxN/7hn/AKdLSgD4B/4ejftO/wDRTP8AygaX/wDI1H/D0b9p3/opn/lA0v8A+Rq/QP8AZb/ZT+GH7aPwJ8M/GT4yeGf+Ex+JHiX7V/autf2hdWP2n7RdS3UP7m1lihfbDcRJ86Zwu05YknwD/gqP/wAmJ/E3/uGf+nS0oA+Af+Ho37Tv/RTP/KBpf/yNR/w9G/ad/wCimf8AlA0v/wCRq/QP9lv9lP4Yfto/Anwz8ZPjJ4Z/4TH4keJftX9q61/aF1Y/aftF1LdQ/ubWWKF9sNxEnzpnC7TliSfAP+Co/wDyYn8Tf+4Z/wCnS0oA/Qf/AIJd/tE/EL9pH4E+JvEvxG8Qf8JFrdj4ll063uPsVta7IFtbWRU2wRop4aVzk5JzjOAAPryvxR/4JY/trfBj9m34FeJvDXxG8Z/8I7rd94lm1G3t/wCy7263wNa20avughdRysrjByRjOcgkfrt8Dfjb4Y/aN+Gmi/EHwbf/ANo+G9Y8/wCyXP2ea33+XPJA/wAkqq4w8TjlRnGRwQaAO/ooooAKQ9KWkPSgD8QP+Co//J9nxN/7hn/prtK/av4o/C7wx8afAmp+DfGWmf2x4b1Lqv2q9+0RT+X5kqTJ88TKhzHIh4YZxg8EivxE/wCCo/8AyfZ8Tf8AuGf+mu0r9U/+Co//ACYn8Tf+4Z/6dLSgA/4dd/sx/wDRM/8Ayv6p/wDJNH/Drv8AZj/6Jn/5X9U/+Sa+Af8Aglj+2t8GP2bfgV4m8NfEbxn/AMI7rd94lm1G3t/7LvbrfA1rbRq+6CF1HKyuMHJGM5yCQD/wVH/5MT+Jv/cM/wDTpaUAfAP/AAVH/wCTE/ib/wBwz/06WlfKn/BDL/mtn/cE/wDb+vqv/gqP/wAmJ/E3/uGf+nS0r5U/4IZf81s/7gn/ALf0Afrr8Ufhd4Y+NPgTU/BvjLTP7Y8N6l1X7Ve/aIp/L8yVJk+eJlQ5jkQ8MM4weCRXwD/wVH/5MT+Jv/cM/wDTpaV8A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf8A5MT+Jv8A3DP/AE6WlAHwD/wS5/5Ps+GX/cT/APTXd1+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfiJ/wVH/AOT7Pib/ANwz/wBNdpX6p/8ABUf/AJMT+Jv/AHDP/TpaUAH/AA67/Zj/AOiZ/wDlf1T/AOSa6P4G/sSfBr9m3WtT1X4c+D/+EdvtStfsl1L/AGpe3W+LzEk24mmcD5o0ORg8YzgkH8Uf+CWP7a3wY/Zt+BXibw18RvGf/CO63feJZtRt7f8Asu9ut8DWttGr7oIXUcrK4wckYznIJAP+Co//ACYn8Tf+4Z/6dLSgD4B/4Kif8mJ/E3/uGf8Ap0tK/VP/AIdd/sx/9Ez/APK/qn/yTX4o/wDBLH9tb4Mfs2/ArxN4a+I3jP8A4R3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/9wz/ANOlpQB+qf8Aw67/AGY/+iZ/+V/VP/kmj/h13+zH/wBEz/8AK/qn/wAk18A/8Esf21vgx+zb8CvE3hr4jeM/+Ed1u+8Szajb2/8AZd7db4GtbaNX3QQuo5WVxg5IxnOQSAf8FR/+TE/ib/3DP/TpaUAfAP8AwVH/AOTE/ib/ANwz/wBOlpfAP/BLn/k+z4Zf9xP/ANNd3X1X/wAFR/8AkxP4m/8AcM/9OlpfAP8AwS5/5Ps+GX/cT/8ATXd0AftX8Ufhd4Y+NPgTU/BvjLTP7Y8N6l1X7Ve/aIp/L8yVJk+eJlQ5jkQ8MM4weCRXwD/wVH/5MT+Jv/cM/wDTpaV8A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf8A5MT+Jv8A3DP/AE6WlAHwD/wVH/5MT+Jv/cM/9OlpfV//AAS5/wCT7Phl/wBxP/013dfVf/BUf/kxP4m/9wz/ANOlpfV//BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP/AAVH/wCTE/ib/wBwz/06WlfAP/BLH9tb4Mfs2/ArxN4a+I3jP/hHdbvvEs2o29v/AGXe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/9wz/06WlAH6p/8Ou/2Y/+iZ/+V/VP/kmj/h13+zH/ANEz/wDK/qn/AMk18A/8Esf21vgx+zb8CvE3hr4jeM/+Ed1u+8Szajb2/wDZd7db4GtbaNX3QQuo5WVxg5IxnOQSAf8ABUf/AJMT+Jv/AHDP/TpaUAfAP/BUf/kxP4m/9wz/ANOlpX1f/wA Euf8Ak+z4Zf8AcT/9Nd3X1X/wVH/5MT+Jv/cM/wDTpaX1f/wS5/5Ps+GX/cT/APTXd0AftX8Ufhd4Y+NPgTU/BvjLTP7Y8N6l1X7Ve/aIp/L8yVJk+eJlQ5jkQ8MM4weCRXwD/wAFR/8AkxP4m/8AcM/9OlpXwD/wSx/bW+DH7NvwK8TeGviN4z/4R3W77xLNqNvb/wBl3t1vga1to1fdBC6jlZXGDkjGc5BIB/wVH/5MT+Jv/cM/9OlpQB8A/wDBUf8A5MT+Jv8A3DP/AE6WlfV//BLn/k+z4Zf9xP8A9Nd3X1X/AMFR/wDkxP4m/wDcM/8ATpaX1f8A8Euf+T7Phl/3E/8A013dAH7V/FH4XeGPjT4E1Pwb4y0z+2PDepdV+1Xv2iKfy/MlSZPniZUOY5EPDDOMHgkV+In/AAVH/wCT7Pib/wBwz/012lfqn/wVH/5MT+Jv/cM/9OlpX5Wf8Esf21vgx+zb8CvE3hr4jeM/+Ed1u+8Szajb2/8AZd7db4GtbaNX3QQuo5WVxg5IxnOQSAfql/w67/Zj/wCiZ/8Alf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0r9U/+HXf7Mf/AETP/wAr+qf/ACTX4o/8FR/+TE/ib/3DP/TpaUAfAP8AwVH/AOTE/ib/ANwz/wBOlpX6p/8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/wCCo/8AyYn8Tf8AuGf+nS0oA/VP/h13+zH/ANEz/wDK/qn/AMk1+KP/AAVH/wCT7Pib/wBwz/012lfqn/w67/Zj/wCiZ/8Alf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0oA/VP/h13+zH/wBEz/8AK/qn/wAk0f8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/8AJifxN/7hn/p0tKAP1T/4dd/sx/8ARM//ACv6p/8k0f8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8AHO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/wDJifxN/wC4Z/6dLSgD9U/+HXf7Mf8A0TP/AMr+qf8AyTR/w67/AGY/+iZ/+V/VP/kmvgH/AIJY/trfBj9m34FeJvDXxG8Z/wDCO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/APJifxN/7hn/AKdLSgD4B/4Kj/8AJifxN/7hn/p0tK/QP/ghl/zWz/uCf+39fn5/wVH/AOTE/ib/ANwz/wBOlpX6B/8ABDL/AJrZ/wBwT/2/oA/VWiiigApD0paQ9KAPxA/4Kj/8n2fE3/uGf+mu0r9q/ij8LvDHxp8Can4N8ZaZ/bHhvUuq/ar37RFP5fmSpMnzxMqHMciHhhnGDwSK/ET/AIKj/wDJ9nxN/wC4Z/6a7Sv1T/4Kj/8AJifxN/7hn/p0tKAD/h13+zH/ANEz/wDK/qn/AMk0f8Ou/wBmP/omf/lf1T/5Jr4B/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP+Co/wDyYn8Tf+4Z/wCnS0oA+Af+Co//ACYn8Tf+4Z/6dLSvlT/ghl/zWz/uCf8At/X1X/wVH/5MT+Jv/cM/9OlpXyp/wQy/5rZ/3BP/AG/oA/XX4o/C7wx8afAmp+DfGWmf2x4b1Lqv2q9+0RT+X5kqTJ88TKhzHIh4YZxg8EivgH/gqP8A8mJ/E3/uGf8Ap0tK+Af+CWP7a3wY/Zt+BXibw18RvGf/AAjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP8AgqP/AMmJ/E3/ALhn/p0tKAPgH/glz/yfZ8Mv+4n/AOmu7r9q/ij8LvDHxp8Can4N8ZaZ/bHhvUuq/ar37RFP5fmSpMnzxMqHMciHhhnGDwSK/ET/AIKj/wDJ9nxN/wC4Z/6a7Sv1T/4Kj/8AJifxN/7hn/p0tKAD/h13+zH/ANEz/wDK/qn/AMk0f8Ou/wBmP/omf/lf1T/5Jr4B/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP+Co/wDyYn8Tf+4Z/wCnS0oA+Af+Con/ACYn8Tf+4Z/6dLSv1T/4dd/sx/8ARM//ACv6p/8AJNfij/wSx/bW+DH7NvwK8TeGviN4z/4R3W77xLNqNvb/ANl3t1vga1to1fdBC6jlZXGDkjGc5BIB/wAFR/8AkxP4m/8AcM/9OlpQB+qf/Drv9mP/AKJn/wCV/VP/AJJo/wCHXf7Mf/RM/wDyv6p/8k18A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf8A5MT+Jv8A3DP/AE6WlAHwD/wVH/5MT+Jv/cM/9OlpfAP/AAS5/wCT7Phl/wBxP/013dfVf/BUf/kxP4m/9wz/ANOlpfAP/BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP/AAVH/wCTE/ib/wBwz/06WlfAP/BLH9tb4Mfs2/ArxN4a+I3jP/hHdbvvEs2o29v/AGXe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/9wz/06WlAHwD/wAFR/8AkxP4m/8AcM/9OlpfV//BLn/k+z4Zf9xP/wBOd3X1X/wVH/5MT+Jv/cM/9OlpfV//AAS5/wCT7Phl/wBxP/013dAH7V/FH4XeGPjT4E1Pwb4y0z+2PDepdV+1Xv2iKfy/MlSZPniZUOY5EPDDOMHgkV8A/wDBUf8A5MT+Jv8A3DP/AE6WlfAP/BLH9tb4Mfs2/ArxN4a+I3jP/hHdbvvEs2o29v8A2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/AAVH/wCTE/ib/wBwz/06WlAH6p/8Ou/2Y/8Aomf/AJX9U/8Akmj/AIdd/sx/wDRM/wDyv6p/8k18A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/wDcM/8ATpaUAfAP/BUf/kxP4m/9wz/06WlfV/8AwS5/5Ps+GX/cT/8ATXd19V/8FR/+TE/ib/3DP/TpaX1f/wAEuf8Ak+z4Zf8AcT/9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP8AwVH/AOTE/ib/ANwz/wBOlpXwD/wSx/bW+DH7NvwK8TeGviN4z/4R3W77xLNqNvb/ANl3t1vga1to1fdBC6jlZXGDkjGc5BIB/wVH/5MT+Jv/cM/9OlpQB8A/8FR/wDkxP4m/wDcM/8ATpaV9X/8Euf+T7Phl/3E/wD013dfVf8AwVH/5MT+Jv8A3DP/TpaX1f8A8Euf+T7Phl/3E/8A013dAH7V/FH4XeGPjT4E1Pwb4y0z+2PDepdV+1Xv2iKfy/MlSZPniZUOY5EPDDOMHgkV+In/AAVH/wCT7Pib/wBwz/012lfqn/wVH/5MT+Jv/cM/9OlpX5Wf8Esf21vgx+zb8CvE3hr4jeM/+Ed1u+8Szajb2/8AZd7db4GtbaNX3QQuo5WVxg5IxnOQSAfql/w67/Zj/wCiZ/8Alf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0r9U/+HXf7Mf/AETP/wAr+qf/ACTX4o/8FR/+TE/ib/3DP/TpaUAfAP8AwVH/AOTE/ib/ANwz/wBOlpX6p/8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP+Co/wDyYn8Tf+4Z/wCnS0oA/VP/AIdd/sx/9Ez/APK/qn/yTX4o/wDBUf8A5Ps+Jv8A3DP/AE12lfqn/wAOu/2Y/8Aomf/lf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0oA/VP/h13+zH/wBEz/8AK/qn/wAk0f8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/8AJifxN/7hn/p0tKAP1T/4dd/sx/8ARM//ACv6p/8AJNH/AA67/Zj/6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/wDJifxN/wC4Z/6dLSgD9U/+HXf7Mf8A0TP/AMr+qf8AyTR/w67/AGY/+iZ/+V/VP/kmvgH/AIJY/trfBj9m34FeJvDXxG8Z/wDCO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/APJifxN/7hn/AKdLSgD4B/4Kj/8AJifxN/7hn/p0tK/QP/ghl/zWz/uCf+39fn5/wVH/AOTE/ib/ANwz/wBOlpX6B/8ABDL/AJrZ/wBwT/2/oA/VWiiigApD0paQ9KAPxA/4Kj/8n2fE3/uGf+mu0r9q/ij8LvDHxp8Can4N8ZaZ/bHhvUuq/ar37RFP5fmSpMnzxMqHMciHhhnGDwSK/ET/AIKj/wDJ9nxN/wC4Z/6a7Sv1T/4Kj/8AJifxN/7hn/p0tKAD/h13+zH/ANEz/wDK/qn/AMk0f8Ou/wBmP/omf/lf1T/5Jr4B/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP+Co/wDyYn8Tf+4Z/wCnS0oA+Af+Co//ACYn8Tf+4Z/6dLSvlT/ghl/zWz/uCf8At/X1X/wVH/5MT+Jv/cM/9OlpXyp/wQy/5rZ/3BP/AG/oA/XX4o/C7wx8afAmp+DfGWmf2x4b1Lqv2q9+0RT+X5kqTJ88TKhzHIh4YZxg8EivgH/gqP8A8mJ/E3/uGf8Ap0tK+Af+CWP7a3wY/Zt+BXibw18RvGf/AAjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP8AgqP/AMmJ/E3/ALhn/p0tKAPgH/glz/yfZ8Mv+4n/AOmu7r9q/ij8LvDHxp8Can4N8ZaZ/bHhvUuq/ar37RFP5fmSpMnzxMqHMciHhhnGDwSK/ET/AIKj/wDJ9nxN/wC4Z/6a7Sv1T/4Kj/8AJifxN/7hn/p0tKAD/h13+zH/ANEz/wDK/qn/AMk0f8Ou/wBmP/omf/lf1T/5Jr4B/wCCWP7a3wY/Zt+BXibw18RvGf8Awjut33iWbUbe3/su9ut8DWttGr7oIXUcrK4wckYznIJAP+Co/wDyYn8Tf+4Z/wCnS0oA+Af+Con/ACYn8Tf+4Z/6dLSv1T/4dd/sx/8ARM//ACv6p/8AJNfij/wSx/bW+DH7NvwK8TeGviN4z/4R3W77xLNqNvb/ANl3t1vga1to1fdBC6jlZXGDkjGc5BIB/wAFR/8AkxP4m/8AcM/9OlpQB+qf/Drv9mP/AKJn/wCV/VP/AJJo/wCHXf7Mf/RM/wDyv6p/8k18A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf8A5MT+Jv8A3DP/AE6WlAHwD/wVH/5MT+Jv/cM/9OlpfAP/AAS5/wCT7Phl/wBxP/013dfVf/BUf/kxP4m/9wz/ANOlpfAP/BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP/AAVH/wCTE/ib/wBwz/06WlfAP/BLH9tb4Mfs2/ArxN4a+I3jP/hHdbvvEs2o29v/AGXe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/9wz/06WlAHwD/wAFR/8AkxP4m/8AcM/9OlpfV//BLn/k+z4Zf9xP/013dfVf/BUf/kxP4m/9wz/ANOlpfV//BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP8AwVH/AOTE/ib/ANwz/wBOlpXwD/wSx/bW+DH7NvwK8TeGviN4z/4R3W77xLNqNvb/ANl3t1vga1to1fdBC6jlZXGDkjGc5BIB/wVH/5MT+Jv/cM/9OlpQB+qf/Drv9mP/AKJn/wCV/VP/AJJo/wCHXf7Mf/RM/wDyv6p/8k18A/8ABLH9tb4Mfs2/ArxN4a+I3jP/AIR3W77xLNqNvb/2Xe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf8A5MT+Jv8A3DP/AE6WlAHwD/wVH/5MT+Jv/cM/9OlpfV//AAS5/wCT7Phl/wBxP/013dfVf/BUf/kxP4m/9wz/ANOlpfV//BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfAP/AAVH/wCTE/ib/wBwz/06WlfAP/BLH9tb4Mfs2/ArxN4a+I3jP/hHdbvvEs2o29v/AGXe3W+BrW2jV90ELqOVlcYOSMZzkEgH/BUf/kxP4m/9wz/06WlAHwD/wAFR/8AkxP4m/8AcM/9OlpfV//BLn/k+z4Zf9xP/013dfVf/BUf/kxP4m/9wz/ANOlpfV//BLn/k+z4Zf9xP8A9Nd3QB+1fxR+F3hj40+BNT8G+MtM/tjw3qXVftV79oin8vzJUmT54mVDmORDwwzjB4JFfiJ/wAVH/wCT7Pib/wBwz/012lfqn/wVH/5MT+Jv/cM/9OlpX5Wf8Esf21vgx+zb8CvE3hr4jeM/+Ed1u+8Szajb2/8AZd7db4GtbaNX3QQuo5WVxg5IxnOQSAfql/w67/Zj/wCiZ/8Alf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0r9U/+HXf7Mf/AETP/wAr+qf/ACTX4o/8FR/+TE/ib/3DP/TpaUAfAP8AwVH/AOTE/ib/ANwz/wBOlpX6p/8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/8AyYn8Tf+4Z/wCnS0oA/VP/h13+zH/ANEz/wDK/qn/AMk1+KP/AAVH/wCT7Pib/wBwz/012lfqn/w67/Zj/wCiZ/8Alf1T/wCSa/FH/gqP/wAmJ/E3/uGf+nS0oA/VP/h13+zH/wBEz/8AK/qn/wAk0f8ADrv9mP8A6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/8AJifxN/7hn/p0tKAP1T/4dd/sx/8ARM//ACv6p/8AJNH/AA67/Zj/6Jn/AOV/VP8A5Jr4B/4JY/trfBj9m34FeJvDXxG8Z/8ACO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/wDJifxN/wC4Z/6dLSgD9U/+HXf7Mf8A0TP/AMr+qf8AyTR/w67/AGY/+iZ/+V/VP/kmvgH/AIJY/trfBj9m34FeJvDXxG8Z/wDCO63feJZtRt7f+y7263wNa20avughdRysrjByRjOcgkA/4Kj/APJifxN/7hn/AKdLSgD4B/4Kj/8AJifxN/7hn/p0tK/QP/ghl/zWz/uCf+39fn5/wVH/AOTE/ib/ANwz/wBOlpX6B/8ABDL/AJrZ/wBwT/2/oA/VWiiigAooooA//9k=" alt="扫码进群" class="qr-image" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=WeChat_Group_Invite'">
+            <img src="8CM.jpg" alt="扫码进群" class="qr-image">
         </div>
     </div>
 </div>
@@ -348,12 +348,45 @@
         { q: "Q15. 每周愿意投入多少时间学习新技能？", options: [{ text: "A. <2 小时", tag: "low" }, { text: "B. 2-5 小时", tag: "mid" }, { text: "C. 5-10 小时", tag: "high" }, { text: "D. >10 小时", tag: "very_high" }] }
     ];
 
+    // --- 新增：设备与网络信息收集 ---
+    let clientInfo = {
+        ip: 'unknown',
+        userAgent: navigator.userAgent,
+        language: navigator.language,
+        platform: navigator.platform,
+        screenSize: `${window.screen.width}x${window.screen.height}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        referrer: document.referrer,
+        sessionId: generateUUID()
+    };
+
+    // 生成唯一 Session ID
+    function generateUUID() {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }
+
+    // 尝试获取 IP 地址（异步）
+    fetch('https://api.ipify.org?format=json')
+        .then(response => response.json())
+        .then(data => {
+            clientInfo.ip = data.ip;
+            console.log('Client IP fetched:', clientInfo.ip);
+        })
+        .catch(error => {
+            console.warn('Failed to fetch IP:', error);
+            clientInfo.ip = 'fetch_failed';
+        });
+
     // --- 状态管理 ---
     let currentStep = 0;
     let potentialScore = 0;
     let potentialType = "";
     let levelScore = 0;
     let userProfile = {};
+    let userAnswers = []; // 新增：存储用户答题记录
     
     // 用于生成报告的变量
     let finalReportData = {};
@@ -430,6 +463,13 @@
     }
 
     function handleAnswer(option, isPotentialPhase) {
+        // 记录用户答案
+        const currentQ = isPotentialPhase ? potentialQuestions[currentStep] : levelQuestions[currentStep - potentialQuestions.length];
+        userAnswers.push({
+            question: currentQ.q,
+            answer: option.text
+        });
+
         if (isPotentialPhase) { 
             potentialScore += option.score; 
         } else {
@@ -543,28 +583,7 @@
         const cityName = cityMap[userProfile.city] || '未知';
         const incomeStatus = incomeMap[userProfile.income] || '未填写';
 
-        // 存储到全局变量供复制使用
-        finalReportData = {
-            type: `${typeText} (${levelNames[level]})`,
-            industry: industryName,
-            city: cityName,
-            income: incomeStatus,
-            painPoint: level <= 1 ? 'MVP 验证/冷启动' : (level === 2 ? '自动化/系统化' : '规模化/第二曲线')
-        };
-
-        // 生成报告文本
-        const reportString = `【OPC 灵根测试报告】
-🧙‍♂️ 命格：${finalReportData.type}
-🛠️ 赛道：${finalReportData.industry}
-📍 坐标：${finalReportData.city}
-💰 现状：${finalReportData.income}
-⚡ 核心痛点：${finalReportData.painPoint}
-----------------
-我已测试完毕，申请领取《OPC 起步 SOP》及 1 对 1 诊断。`;
-
-        reportTextDiv.innerText = reportString;
-
-        // --- 原有逻辑继续 ---
+        // --- 原有逻辑继续 (提前执行以供 finalReportData 使用) ---
         let policyHtml = "";
         switch(userProfile.city) {
             case 'hangzhou': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (杭州)：</strong> 符合<strong>"鸿鹄汇"</strong>申报条件！可申请最高 50% 算力补贴 + 初创团队资助。</div>`; break;
@@ -599,6 +618,33 @@
             bookHtml = `📖 <strong>高阶路径：</strong><br>1. 第 30 期《规模化》：如何安全地扩大团队/AI<br>2. 第 36 期《税务》：高净值个人的合规筹划<br>3. 第 44 期《冗余》：构建反脆弱的商业系统`;
         }
 
+        // 存储到全局变量供复制使用
+        finalReportData = {
+            type: `${typeText} (${levelNames[level]})`,
+            industry: industryName,
+            city: cityName,
+            income: incomeStatus,
+            painPoint: level <= 1 ? 'MVP 验证/冷启动' : (level === 2 ? '自动化/系统化' : '规模化/第二曲线'),
+            // 新增：详细推荐内容（用于邮件）
+            policy: policyHtml.replace(/<[^>]+>/g, ''), // 去除 HTML 标签，只留纯文本
+            action_list: actionHtml.replace(/<li>/g, '\n- ').replace(/<\/li>/g, ''),
+            book_path: bookHtml.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '')
+        };
+
+        // 生成报告文本
+        const reportString = `【OPC 灵根测试报告】
+🧙‍♂️ 命格：${finalReportData.type}
+🛠️ 赛道：${finalReportData.industry}
+📍 坐标：${finalReportData.city}
+💰 现状：${finalReportData.income}
+⚡ 核心痛点：${finalReportData.painPoint}
+----------------
+我已测试完毕，申请领取《OPC 起步 SOP》及 1 对 1 诊断。`;
+
+        finalReportData.report_summary = reportString; // 添加到数据对象中
+
+        reportTextDiv.innerText = reportString;
+
         content.innerHTML = `
             <div class="result-content">
                 <h3>📊 现状诊断</h3>
@@ -624,10 +670,40 @@
     };
 
     function submitToFormspree(endpoint) {
-        // Add timestamp and subject
+        // 构造提交数据，包含测试结果和客户端信息
+        // ⚠️ Formspree 对字段长度有限制，过长的 JSON 可能导致提交失败
+        // 我们将详细答题记录格式化为纯文本字符串，而不是 JSON 对象
+        const formattedAnswers = userAnswers.map((item, index) => 
+            `${index + 1}. ${item.question}\n   答：${item.answer}`
+        ).join('\n\n');
+
         const dataToSubmit = {
-            _subject: `OPC 测试报告: ${finalReportData.type}`, // 邮件标题
-            ...finalReportData,
+            _subject: `OPC 测试报告: ${finalReportData.type} (来自 ${clientInfo.ip})`,
+            
+            // 核心报告数据
+            type: finalReportData.type,
+            industry: finalReportData.industry,
+            city: finalReportData.city,
+            income: finalReportData.income,
+            painPoint: finalReportData.painPoint,
+            
+            // 详细推荐内容
+            policy_recommendation: finalReportData.policy,
+            action_list: finalReportData.action_list,
+            book_path: finalReportData.book_path,
+
+            // 用户详细答题记录 (文本格式)
+            detailed_answers: formattedAnswers,
+
+            // 客户端信息
+            client_ip: clientInfo.ip,
+            client_device: clientInfo.platform,
+            client_browser: clientInfo.userAgent,
+            client_screen: clientInfo.screenSize,
+            client_language: clientInfo.language,
+            client_timezone: clientInfo.timezone,
+            session_id: clientInfo.sessionId,
+
             timestamp: new Date().toLocaleString(),
             source: 'OPC_Test_Page'
         };
@@ -635,18 +711,22 @@
         // 静默提交，不阻塞 UI
         fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(dataToSubmit)
         })
         .then(response => {
             if (response.ok) {
                 alert("您的申请已提交");
             } else {
-                console.error("Submission failed");
+                console.error("Submission failed", response);
+                alert("提交失败，请检查网络或联系管理员。");
             }
         })
         .catch(error => {
-            console.error(error);
+            console.error("Network error:", error);
+            alert("提交出错，请稍后再试。");
         });
     }
 
@@ -666,5 +746,3 @@
 
 </body>
 </html>
-
-

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="x5-orientation" content="portrait">
+    <title>OPC 灵根测试：测测你的商业命格</title>
+    <meta name="description" content="修仙界有灵根之分，商业界有 OPC 层级。2 分钟测出你是伪灵根还是天灵根，领取专属修炼功法。">
+    <meta name="keywords" content="一人公司，超级个体，OPC，灵根测试">
+    <style>
+        :root {
+            --primary-color: #2c5e2e; /* 深绿 */
+            --accent-color: #d4af37; /* 金色 */
+            --bg-color: #f4f1ea; /* 米纸色 */
+            --text-color: #333;
+            --danger-color: #8b0000;
+            --card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        body {
+            font-family: "Kaiti", "STKaiti", "楷体", "Georgia", "Times New Roman", serif;
+            background-color: var(--bg-color);
+            background-image: url('https://images.unsplash.com/photo-1516541196182-6bdb0516ed27?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-text-size-adjust: 100%;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::after {
+            content: '☯';
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 24px;
+            color: var(--primary-color);
+            opacity: 0.5;
+        }
+
+        h1, h2, h3 { text-align: center; color: var(--primary-color); margin-bottom: 20px; }
+        h1 { font-size: 28px; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block; width: 100%; }
+
+        .intro-text {
+            text-align: left; font-size: 16px; margin-bottom: 20px;
+            background: rgba(139, 0, 0, 0.05); padding: 20px;
+            border-radius: 8px; border-left: 5px solid var(--danger-color);
+        }
+
+        .question-card { display: none; animation: fadeIn 0.5s ease; }
+        .question-card.active { display: block; }
+
+        .question-title { font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #222; line-height: 1.4; }
+
+        .options { display: flex; flex-direction: column; gap: 12px; }
+
+        .option-btn {
+            background: white; border: 1px solid var(--primary-color);
+            padding: 15px; border-radius: 8px; cursor: pointer;
+            transition: all 0.2s; font-size: 16px; text-align: left;
+            font-family: inherit; position: relative; overflow: hidden;
+            color: #333;
+        }
+
+        .option-btn:hover { background: #f0f7f0; transform: translateX(5px); }
+        .option-btn:active { transform: scale(0.98); }
+        .option-btn.selected { background: var(--primary-color); color: white; box-shadow: 0 4px 10px rgba(44, 94, 46, 0.4); }
+
+        .progress-container { width: 100%; background-color: #e0e0e0; border-radius: 10px; margin-bottom: 20px; height: 8px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); width: 0%; transition: width 0.4s ease; }
+
+        .result-card { display: none; text-align: center; animation: slideUp 0.6s ease; }
+        .result-title { font-size: 32px; color: var(--accent-color); margin: 20px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        .result-badge { display: inline-block; padding: 6px 16px; background: var(--primary-color); color: white; border-radius: 20px; font-size: 14px; margin-bottom: 15px; font-weight: bold;}
+
+        .result-content {
+            text-align: left; background: rgba(255,255,255,0.7);
+            padding: 20px; border-radius: 8px; margin-top: 20px;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .policy-box {
+            background: #fff8e1; border-left: 4px solid var(--accent-color);
+            padding: 12px; margin: 15px 0; font-size: 14px; line-height: 1.6;
+        }
+
+        .action-list { list-style: none; padding: 0; margin: 10px 0; }
+        .action-list li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .action-list li::before { content: '⚡'; margin-right: 8px; color: var(--accent-color); }
+
+        .btn-restart {
+            display: block; width: 100%; padding: 15px;
+            background: var(--primary-color); color: white;
+            border: none; border-radius: 8px; font-size: 18px;
+            cursor: pointer; margin-top: 30px; font-family: inherit;
+            transition: background 0.3s;
+        }
+        .btn-restart:hover { background: #1e4220; }
+
+        .qr-unlock-btn {
+            display: block; width: 100%; padding: 18px;
+            background: linear-gradient(135deg, #d4af37, #f9e38e);
+            color: #5c4004; border: none; border-radius: 8px;
+            font-size: 20px; font-weight: bold; cursor: pointer;
+            margin-top: 25px; font-family: inherit;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            animation: pulse 2s infinite;
+            position: relative; overflow: hidden;
+        }
+        
+        .qr-unlock-btn::before {
+            content: '🔓'; margin-right: 10px; font-size: 24px; vertical-align: middle;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); z-index: 1000;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: #fff; padding: 10px; border-radius: 16px;
+            text-align: center; max-width: 90%; width: 260px;
+            border: 2px solid var(--accent-color);
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-close {
+            position: absolute; top: -40px; right: 0;
+            font-size: 32px; cursor: pointer; color: #fff;
+            background: none; border: none; padding: 5px;
+            line-height: 1; transition: color 0.3s;
+        }
+        .modal-close:hover { color: var(--accent-color); }
+
+        .qr-image-container {
+            width: 240px; height: 240px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+            position: relative;
+            background: #fff;
+        }
+
+        .qr-image {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; align-items: flex-start; }
+            .container { width: 100%; padding: 20px 15px; margin: 10px 0; border-radius: 8px; }
+            h1 { font-size: 22px; }
+            .option-btn { padding: 14px; font-size: 16px; }
+            .qr-unlock-btn { font-size: 18px; padding: 16px; }
+            .result-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 封面页 -->
+    <div id="cover-page" class="question-card active">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span style="font-size: 50px;">⚠️</span>
+        </div>
+        <h1 style="border-bottom: none; font-size: 26px; color: #8b0000;">OPC 修真·风险告知书</h1>
+        
+        <div class="intro-text">
+            <p style="font-weight: bold; font-size: 18px; margin-bottom: 15px; color: #8b0000;">🛑 在开始之前，请认清以下真相：</p>
+            <p><strong>1️⃣ 极高的失败率</strong>：<br>OPC 领域，<strong>90% 的人在 6 个月内耗尽积蓄回归职场</strong>。</p>
+            <p><strong>2️⃣ 极致的孤独</strong>：<br>没有同事老板，独自面对焦虑与零收入期。</p>
+            <p><strong>3️⃣ 全能的苛求</strong>：<br>你既是 CEO 也是清洁工。<strong>玻璃心者，止步于此。</strong></p>
+            <p style="margin-top: 15px; font-style: italic; color: #555; border-top: 1px solid #ddd; padding-top: 10px;">
+            “OPC 不是避难所，而是强者的修罗场。”
+            </p>
+        </div>
+
+        <div style="margin: 25px 0; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            <p style="margin: 0 0 12px 0; font-weight: bold;"><strong>📜 本人已仔细阅读上述风险，并确认：</strong></p>
+            <label style="display: flex; align-items: flex-start; cursor: pointer; line-height: 1.5;">
+                <input type="checkbox" id="risk-confirm" style="margin-top: 5px; margin-right: 12px; transform: scale(1.3);" onchange="window.toggleStartButton()">
+                <span>我知前路凶险，但求<strong>念头通达</strong>。若不尝试，心中终有挂碍。我愿承担风险，接受挑战，誓证大道。</span>
+            </label>
+        </div>
+
+        <button id="start-btn" class="btn-restart" onclick="startQuiz()" disabled style="background: #ccc; cursor: not-allowed; opacity: 0.7;">
+            ✍️ 请先勾选上方承诺
+        </button>
+        
+        <p style="text-align: center; font-size: 12px; color: #999; margin-top: 15px;">
+            仅适合心智成熟、具备反脆弱能力的道友
+        </p>
+    </div>
+
+    <!-- 答题区 -->
+    <div id="quiz-area" style="display: none;">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div id="question-container"></div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-page" class="result-card">
+        <div class="result-badge" id="result-type">类型</div>
+        <h2 class="result-title" id="result-title">标题</h2>
+        <p id="result-desc" style="font-size: 16px; color: #555;">描述</p>
+        
+        <div id="dynamic-content" class="result-content"></div>
+
+        <button id="qr-btn" class="qr-unlock-btn" onclick="openQRModal()">
+            📜 领取宗门令牌 (扫码入群)
+        </button>
+
+        <button class="btn-restart" onclick="location.reload()" style="background:#555; margin-top:15px; font-size:16px;">🔄 重新修炼 (再测一次)</button>
+    </div>
+</div>
+
+<!-- 二维码弹窗 -->
+<div id="qr-modal" class="modal-overlay" onclick="closeQRModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('qr-modal').style.display='none'">&times;</button>
+        <div class="qr-image-container">
+            <!-- 替换为你的公众号/微信群二维码图片路径 -->
+            <!-- onerror 部分是为了演示：如果没有本地图片，会显示一个临时生成的二维码 -->
+            <img src="./8CM.jpg" alt="扫码进群" class="qr-image" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=WeChat_Group_Invite'">
+        </div>
+        <!-- 修改后的文案：去掉了验证要求，直接引导进群 -->
+        <p style="font-size:14px; color:#333; margin-top:15px; font-weight:bold;">
+            🌟 扫码关注 OPC 修真资源
+        </p>
+        <p style="font-size:12px; color:#666; margin-top:5px;">
+            与千万道友共修，获取最新实战资讯
+        </p>
+    </div>
+</div>
+
+<script>
+    // --- 数据配置 ---
+    const potentialQuestions = [
+        { q: "Q1. 如果开始 OPC，你能接受多久没有稳定收入？", options: [{ text: "A. 完全不能，必须月薪保底", score: 1 }, { text: "B. 3 个月以内", score: 2 }, { text: "C. 6-12 个月", score: 3 }, { text: "D. 1 年以上，只要方向对", score: 4 }] },
+        { q: "Q2. 你更喜欢哪种工作模式？", options: [{ text: "A. 别人给明确指令，我执行", score: 1 }, { text: "B. 有大致目标，自己找方法", score: 2 }, { text: "C. 自主探索新领域，从 0 到 1", score: 3 }, { text: "D. 创造新系统，让别人/机器去执行", score: 4 }] },
+        { q: "Q3. 遇到完全没做过的事，你的第一反应是？", options: [{ text: "A. 焦虑，想找教程一步步跟着做", score: 1 }, { text: "B. 找人问问有没有经验", score: 2 }, { text: "C. 直接上手试错，边做边改", score: 3 }, { text: "D. 先研究底层逻辑，设计好流程再动", score: 4 }] },
+        { q: "Q4. 除去主业/家务，你每周能完全自主支配的时间？", options: [{ text: "A. < 5 小时", score: 1 }, { text: "B. 5-10 小时", score: 2 }, { text: "C. 10-20 小时", score: 3 }, { text: "D. > 20 小时", score: 4 }] },
+        { q: "Q5. 回顾过去，你有过'一个人独立完成一个复杂项目'的经历吗？", options: [{ text: "A. 没有，都是团队配合", score: 1 }, { text: "B. 有，但过程很痛苦，不想再来", score: 2 }, { text: "C. 有，虽然累但很有成就感", score: 3 }, { text: "D. 经常有，且享受这种掌控感", score: 4 }] }
+    ];
+
+    const levelQuestions = [
+        { q: "Q6. 你现在的 OPC 业务状态是？", options: [{ text: "A. 纯想法，未行动", level: 0 }, { text: "B. 已注册，偶尔有单，不稳定", level: 1 }, { text: "C. 有稳定收入，但全靠人工，很忙", level: 2 }, { text: "D. 有 SOP，部分自动化，看数据为主", level: 3 }, { text: "E. 系统自转，几乎不用管", level: 4 }] },
+        { q: "Q7. 每周花在 OPC 上的有效工作时间？", options: [{ text: "A. 0", level: 0 }, { text: "B. >40 小时", level: 1 }, { text: "C. 20-40 小时", level: 2 }, { text: "D. 5-20 小时", level: 3 }, { text: "E. <5 小时", level: 4 }] },
+        { q: "Q8. 如果你突然消失 7 天，业务会？", options: [{ text: "A. 无影响 (还没业务)", level: 0 }, { text: "B. 完全停滞，客户投诉", level: 1 }, { text: "C. 勉强运转，回来要救火", level: 2 }, { text: "D. 基本正常，少量遗留", level: 3 }, { text: "E. 完全正常，甚至更好", level: 4 }] },
+        { q: "Q9. AI/自动化工具在你的工作流中占比？", options: [{ text: "A. 没用过", level: 0 }, { text: "B. 偶尔用，零散", level: 1 }, { text: "C. 每天用，辅助执行", level: 2 }, { text: "D. 核心流程已自动化", level: 3 }, { text: "E. AI 主导决策和执行", level: 4 }] },
+        { q: "Q10. 目前最大的痛点是？", options: [{ text: "A. 不知道做什么", level: 0 }, { text: "B. 做了没流量/没收入", level: 1 }, { text: "C. 有收入但太累，没时间生活", level: 2 }, { text: "D. 想放大规模但缺系统/人手", level: 3 }, { text: "E. 钱太多不知道怎么配置", level: 4 }] },
+        { q: "Q11. 你的核心专业背景/行业？", type: "profile", options: [{ text: "A. 技术/产品/数据", tag: "tech" }, { text: "B. 内容/媒体/运营", tag: "content" }, { text: "C. 销售/市场/咨询", tag: "sales" }, { text: "D. 设计/创意/艺术", tag: "design" }, { text: "E. 教育/培训", tag: "edu" }, { text: "F. 电商/供应链", tag: "ecommerce" }, { text: "G. 财务/法律等专业服务", tag: "pro" }, { text: "H. 其他", tag: "other" }] },
+        { q: "Q12. OPC 目前的月均净利润？", type: "income", options: [{ text: "A. 0", tag: "start" }, { text: "B. <3k", tag: "verify" }, { text: "C. 3k-1w", tag: "grow" }, { text: "D. 1w-3w", tag: "scale" }, { text: "E. >3w", tag: "opt" }] },
+        { q: "Q13. 你所在的城市？", type: "city", options: [{ text: "A. 北京", tag: "beijing" }, { text: "B. 上海", tag: "shanghai" }, { text: "C. 杭州", tag: "hangzhou" }, { text: "D. 深圳", tag: "shenzhen" }, { text: "E. 海南", tag: "hainan" }, { text: "F. 成都/西安/其他", tag: "other_city" }, { text: "G. 海外", tag: "overseas" }] },
+        { q: "Q14. 你希望 1 年后达到的状态？", options: [{ text: "A. 月入 1 万 + 时间自由", level: 2 }, { text: "B. 月入 3 万 + 半自动化", level: 3 }, { text: "C. 月入 10 万 + 系统自治", level: 4 }, { text: "D. 退出/投资/传承", level: 5 }] },
+        { q: "Q15. 每周愿意投入多少时间学习新技能？", options: [{ text: "A. <2 小时", tag: "low" }, { text: "B. 2-5 小时", tag: "mid" }, { text: "C. 5-10 小时", tag: "high" }, { text: "D. >10 小时", tag: "very_high" }] }
+    ];
+
+    // --- 状态管理 ---
+    let currentStep = 0;
+    let potentialScore = 0;
+    let potentialType = "";
+    let levelScore = 0;
+    let userProfile = {};
+
+    window.toggleStartButton = function() {
+        const checkbox = document.getElementById('risk-confirm');
+        const btn = document.getElementById('start-btn');
+        if (!checkbox || !btn) return;
+
+        if (checkbox.checked) {
+            btn.disabled = false;
+            btn.style.background = 'var(--primary-color)';
+            btn.style.cursor = 'pointer';
+            btn.style.opacity = '1';
+            btn.innerHTML = '🔥 签署生死状，开始测灵根';
+        } else {
+            btn.disabled = true;
+            btn.style.background = '#ccc';
+            btn.style.cursor = 'not-allowed';
+            btn.style.opacity = '0.7';
+            btn.innerHTML = '✍️ 请先勾选上方承诺';
+        }
+    };
+
+    function startQuiz() {
+        const btn = document.getElementById('start-btn');
+        if (btn.disabled) return;
+        document.getElementById('cover-page').classList.remove('active');
+        setTimeout(() => {
+            document.getElementById('cover-page').style.display = 'none';
+            document.getElementById('quiz-area').style.display = 'block';
+            renderQuestion();
+        }, 300);
+    }
+
+    function renderQuestion() {
+        const container = document.getElementById('question-container');
+        container.innerHTML = '';
+        const totalQ = potentialQuestions.length + levelQuestions.length;
+        const progress = ((currentStep) / totalQ) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+
+        let qData;
+        let isPotentialPhase = currentStep < potentialQuestions.length;
+
+        if (isPotentialPhase) { 
+            qData = potentialQuestions[currentStep]; 
+        } else { 
+            qData = levelQuestions[currentStep - potentialQuestions.length]; 
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card active';
+        
+        const title = document.createElement('div');
+        title.className = 'question-title';
+        title.innerText = qData.q;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        qData.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt.text;
+            btn.onclick = () => handleAnswer(opt, isPotentialPhase);
+            optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optionsDiv);
+        container.appendChild(card);
+        window.scrollTo(0, 0);
+    }
+
+    function handleAnswer(option, isPotentialPhase) {
+        if (isPotentialPhase) { 
+            potentialScore += option.score; 
+        } else {
+            if (option.level !== undefined) levelScore += option.level;
+            if (option.tag) {
+                const idx = currentStep - potentialQuestions.length;
+                if (idx === 5) userProfile.background = option.tag;
+                if (idx === 6) userProfile.income = option.tag;
+                if (idx === 7) userProfile.city = option.tag;
+                if (idx === 9) userProfile.learning = option.tag;
+            }
+        }
+
+        currentStep++;
+
+        if (isPotentialPhase && currentStep === potentialQuestions.length) {
+            determinePotential();
+            if (potentialType === 'fake') { 
+                showResult(true); 
+                return; 
+            }
+        }
+
+        if (currentStep >= potentialQuestions.length + levelQuestions.length) { 
+            showResult(false); 
+        } else { 
+            renderQuestion(); 
+        }
+    }
+
+    function determinePotential() {
+        if (potentialScore <= 8) potentialType = 'fake';
+        else if (potentialScore <= 14) potentialType = 'real';
+        else potentialType = 'heaven';
+    }
+
+    function calculateLevel() {
+        const validCount = 6; 
+        const avg = levelScore / validCount; 
+        return Math.min(5, Math.round(avg));
+    }
+
+    function showResult(isEarlyExit) {
+        document.getElementById('quiz-area').style.display = 'none';
+        const resultPage = document.getElementById('result-page');
+        resultPage.style.display = 'block';
+
+        const typeBadge = document.getElementById('result-type');
+        const title = document.getElementById('result-title');
+        const desc = document.getElementById('result-desc');
+        const content = document.getElementById('dynamic-content');
+        const qrBtn = document.getElementById('qr-btn');
+
+        if (isEarlyExit) {
+            qrBtn.style.display = 'none';
+            typeBadge.innerText = "潜质判定";
+            typeBadge.style.background = "#8b0000";
+            title.innerText = "🌱 测试结果：【伪灵根】";
+            desc.innerText = "你的性格特质更偏向于'稳健执行者'。OPC 的高不确定性可能让你焦虑。";
+            content.innerHTML = `
+                <div class="policy-box" style="border-left-color: #8b0000;">
+                    <strong>📜 师尊建议：</strong><br>
+                    1. <strong>切勿辞职！</strong> 保持现有稳定工作是你的护道基石。<br>
+                    2. <strong>副业尝试：</strong> 利用业余时间做低风险的技能变现。<br>
+                    3. <strong>心态调整：</strong> 承认"不适合"也是一种大智慧，念头通达即是修行。
+                </div>
+                <button class="btn-restart" style="background:#555; margin-top:15px;" onclick="location.reload()">我不信，非要试试 (强行进入)</button>
+            `;
+            content.querySelector('button').onclick = () => {
+                document.getElementById('result-page').style.display = 'none';
+                document.getElementById('quiz-area').style.display = 'block';
+                currentStep = potentialQuestions.length; 
+                renderQuestion();
+            };
+            return;
+        }
+
+        qrBtn.style.display = 'block'; 
+
+        const level = calculateLevel();
+        const levelNames = ["L0 未入道", "L1 炼气期", "L2 筑基期", "L3 结丹期", "L4 元婴期", "L5 化神期"];
+        const levelDescs = ["有想法，尚未行动。", "刚入门槛，收入不稳定，全靠人工。", "有收入但时间被锁死，急需系统化。", "系统初成，半自动化，寻求规模化。", "接近自由，系统自治，寻找第二曲线。", "超脱世俗，投资为主，传承布局。"];
+
+        let typeText = potentialType === 'heaven' ? "✨ 天灵根" : "🎋 真灵根";
+        typeBadge.innerText = typeText;
+        typeBadge.style.background = potentialType === 'heaven' ? "#d4af37" : "#2c5e2e";
+        
+        title.innerText = `${typeText} · ${levelNames[level]}`;
+        desc.innerText = levelDescs[level];
+
+        let policyHtml = "";
+        switch(userProfile.city) {
+            case 'hangzhou': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (杭州)：</strong> 符合<strong>"鸿鹄汇"</strong>申报条件！可申请最高 50% 算力补贴 + 初创团队资助。</div>`; break;
+            case 'beijing': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (北京)：</strong> 关注<strong>"海淀 AI 政策"</strong>，大模型备案奖励及办公空间补贴。</div>`; break;
+            case 'hainan': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (海南)：</strong> 自贸港<strong>15% 个税封顶</strong>，跨境电商零关税政策。</div>`; break;
+            case 'shenzhen': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (深圳)：</strong> "模力营"硬件创业支持，大湾区跨境数据流动试点。</div>`; break;
+            default: policyHtml = `<div class="policy-box"><strong>📍 地缘红利：</strong> 建议注册"集群注册"园区获取虚拟地址，或以"灵活就业"身份参保；关注海南/横琴等地的个税与补贴政策，综合优化人力成本。</div>`;
+        }
+
+        // --- 全行业覆盖逻辑 ---
+        let industryName = "探索综合型";
+        let specificAction = "快速试错不同赛道，利用 AI 低成本验证商业模式";
+
+        if (userProfile.background === 'tech') { 
+            industryName = "技术驱动型"; 
+            specificAction = "将技术服务产品化为 SaaS、API 或标准化插件"; 
+        } else if (userProfile.background === 'content') { 
+            industryName = "内容创作型"; 
+            specificAction = "建立多平台分发矩阵，引入 AI 辅助写作与剪辑流"; 
+        } else if (userProfile.background === 'sales') { 
+            industryName = "顾问销售型"; 
+            specificAction = "打造标准化咨询包/SOP，减少低效的 1 对 1 沟通"; 
+        } else if (userProfile.background === 'design') { 
+            industryName = "创意设计型"; 
+            specificAction = "建立可复用素材库，将设计服务转化为模板或课程"; 
+        } else if (userProfile.background === 'edu') { 
+            industryName = "知识付费型"; 
+            specificAction = "将隐性经验显性化，开发录播课或高客单价训练营"; 
+        } else if (userProfile.background === 'ecommerce') { 
+            industryName = "电商贸易型"; 
+            specificAction = "优化选品与供应链流程，引入客服与订单处理自动化"; 
+        } else if (userProfile.background === 'pro') { 
+            industryName = "专业服务型"; 
+            specificAction = "建立案例库与自动获客漏斗，提升单位时间产出"; 
+        }
+
+        // --- 阶段判定 (带空值保护) ---
+        const stageText = (!userProfile.income || userProfile.income === 'start') ? '启动期 (0-1)' : '成长/规模化期 (1-10)';
+
+        let actionHtml = "";
+        let bookHtml = "";
+
+        if (level <= 1) {
+            actionHtml = `<li>完成最小可行性产品 (MVP) 验证。</li><li>${specificAction} (参考专栏第 1-5 期)。</li>`;
+            bookHtml = `📖 <strong>必读路径：</strong><br>1. 第 1 期《道心篇》：破除打工者思维<br>2. 第 5 期《破局篇》：48 小时完成 MVP 验证<br>3. 第 9 期《实战篇》：拆解 3 个百万营收案例`;
+        } else if (level === 2) {
+            actionHtml = `<li><strong>破境关键：</strong>从"亲力亲为"转向"工作流自动化"。</li><li>本周内搭建一套 Make/Zapier 自动化流程。</li><li>${specificAction}。</li>`;
+            bookHtml = `📖 <strong>进阶路径：</strong><br>1. 第 15 期《自动化》：Make/Zapier 从零搭建<br>2. 第 21 期《政策》：如何利用补贴降低成本<br>3. 第 28 期《产品化》：从服务到产品的跃迁`;
+        } else {
+            actionHtml = `<li><strong>破境关键：</strong>构建系统冗余，引入外包或 AI Agent。</li><li>优化财务结构，规划税务合规。</li><li>探索第二增长曲线。</li>`;
+            bookHtml = `📖 <strong>高阶路径：</strong><br>1. 第 30 期《规模化》：如何安全地扩大团队/AI<br>2. 第 36 期《税务》：高净值个人的合规筹划<br>3. 第 44 期《冗余》：构建反脆弱的商业系统`;
+        }
+
+        // --- 最终渲染 ---
+        content.innerHTML = `
+            <div class="result-content">
+                <h3>📊 现状诊断</h3>
+                <p>赛道：<strong>${industryName} OPC</strong> | 阶段：${stageText}</p>
+                ${policyHtml}
+                <h3>🚀 专属行动清单</h3>
+                <ul class="action-list">${actionHtml}</ul>
+                <h3>📚 推荐修炼顺序</h3>
+                <div style="background:#eee; padding:15px; border-radius:4px; font-size:14px; line-height:1.8; text-align:left;">${bookHtml}</div>
+            </div>
+        `;
+    }
+
+    window.openQRModal = function() {
+        document.getElementById('qr-modal').style.display = 'flex';
+    };
+
+    window.closeQRModal = function(event) {
+        if (event.target.id === 'qr-modal') {
+            document.getElementById('qr-modal').style.display = 'none';
+        }
+    };
+</script>
+
+</body>
+</html>
