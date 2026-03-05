@@ -15,6 +15,7 @@
             --text-color: #333;
             --danger-color: #8b0000;
             --card-bg: rgba(255, 255, 255, 0.98);
+            --copy-bg: #f9f9f9;
         }
 
         body {
@@ -117,6 +118,45 @@
         .action-list li { padding: 8px 0; border-bottom: 1px solid #eee; }
         .action-list li::before { content: '⚡'; margin-right: 8px; color: var(--accent-color); }
 
+        /* 新增：复制报告区域样式 */
+        .report-box {
+            background: var(--copy-bg);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+            white-space: pre-wrap; /* 保留换行 */
+            font-family: monospace, sans-serif; /* 等宽字体更像代码/报告 */
+        }
+        
+        .copy-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--accent-color);
+            color: #5c4004;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .copy-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
         .btn-restart {
             display: block; width: 100%; padding: 15px;
             background: var(--primary-color); color: white;
@@ -200,6 +240,7 @@
             .option-btn { padding: 14px; font-size: 16px; }
             .qr-unlock-btn { font-size: 18px; padding: 16px; }
             .result-title { font-size: 26px; }
+            .report-box { font-size: 13px; }
         }
     </style>
 </head>
@@ -256,6 +297,16 @@
         
         <div id="dynamic-content" class="result-content"></div>
 
+        <!-- 新增：复制报告区域 -->
+        <div id="report-section" style="display:none; margin-top: 25px; animation: fadeIn 1s;">
+            <p style="font-size: 16px; font-weight: bold; color: var(--primary-color); margin-bottom: 10px;">
+                📩 想要《OPC 起步 SOP》及 1 对 1 诊断？
+            </p>
+            <div class="report-box" id="report-text">
+                <!-- 动态生成报告内容 -->
+            </div>
+        </div>
+
         <button id="qr-btn" class="qr-unlock-btn" onclick="openQRModal()">
             📜 领取宗门令牌 (扫码入群)
         </button>
@@ -269,17 +320,8 @@
     <div class="modal-content">
         <button class="modal-close" onclick="document.getElementById('qr-modal').style.display='none'">&times;</button>
         <div class="qr-image-container">
-            <!-- 替换为你的公众号/微信群二维码图片路径 -->
-            <!-- onerror 部分是为了演示：如果没有本地图片，会显示一个临时生成的二维码 -->
             <img src="./8CM.jpg" alt="扫码进群" class="qr-image" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=WeChat_Group_Invite'">
         </div>
-        <!-- 修改后的文案：去掉了验证要求，直接引导进群 -->
-        <p style="font-size:14px; color:#333; margin-top:15px; font-weight:bold;">
-            🌟 扫码关注 OPC 修真资源
-        </p>
-        <p style="font-size:12px; color:#666; margin-top:5px;">
-            与千万道友共修，获取最新实战资讯
-        </p>
     </div>
 </div>
 
@@ -312,6 +354,9 @@
     let potentialType = "";
     let levelScore = 0;
     let userProfile = {};
+    
+    // 用于生成报告的变量
+    let finalReportData = {};
 
     window.toggleStartButton = function() {
         const checkbox = document.getElementById('risk-confirm');
@@ -437,9 +482,12 @@
         const desc = document.getElementById('result-desc');
         const content = document.getElementById('dynamic-content');
         const qrBtn = document.getElementById('qr-btn');
+        const reportSection = document.getElementById('report-section');
+        const reportTextDiv = document.getElementById('report-text');
 
         if (isEarlyExit) {
             qrBtn.style.display = 'none';
+            reportSection.style.display = 'none';
             typeBadge.innerText = "潜质判定";
             typeBadge.style.background = "#8b0000";
             title.innerText = "🌱 测试结果：【伪灵根】";
@@ -463,6 +511,7 @@
         }
 
         qrBtn.style.display = 'block'; 
+        reportSection.style.display = 'block'; 
 
         const level = calculateLevel();
         const levelNames = ["L0 未入道", "L1 炼气期", "L2 筑基期", "L3 结丹期", "L4 元婴期", "L5 化神期"];
@@ -475,6 +524,47 @@
         title.innerText = `${typeText} · ${levelNames[level]}`;
         desc.innerText = levelDescs[level];
 
+        // --- 构建报告数据 ---
+        const industryMap = {
+            'tech': '技术驱动', 'content': '内容创作', 'sales': '顾问销售', 
+            'design': '创意设计', 'edu': '知识付费', 'ecommerce': '电商贸易', 
+            'pro': '专业服务', 'other': '综合探索'
+        };
+        const cityMap = {
+            'beijing': '北京', 'shanghai': '上海', 'hangzhou': '杭州', 
+            'shenzhen': '深圳', 'hainan': '海南', 'other_city': '其他城市', 'overseas': '海外'
+        };
+        const incomeMap = {
+            'start': '0 (启动期)', 'verify': '<3k (验证期)', 'grow': '3k-1w (成长期)', 
+            'scale': '1w-3w (规模化)', 'opt': '>3w (优化期)'
+        };
+
+        const industryName = industryMap[userProfile.background] || '综合探索';
+        const cityName = cityMap[userProfile.city] || '未知';
+        const incomeStatus = incomeMap[userProfile.income] || '未填写';
+
+        // 存储到全局变量供复制使用
+        finalReportData = {
+            type: `${typeText} (${levelNames[level]})`,
+            industry: industryName,
+            city: cityName,
+            income: incomeStatus,
+            painPoint: level <= 1 ? 'MVP 验证/冷启动' : (level === 2 ? '自动化/系统化' : '规模化/第二曲线')
+        };
+
+        // 生成报告文本
+        const reportString = `【OPC 灵根测试报告】
+🧙‍♂️ 命格：${finalReportData.type}
+🛠️ 赛道：${finalReportData.industry}
+📍 坐标：${finalReportData.city}
+💰 现状：${finalReportData.income}
+⚡ 核心痛点：${finalReportData.painPoint}
+----------------
+我已测试完毕，申请领取《OPC 起步 SOP》及 1 对 1 诊断。`;
+
+        reportTextDiv.innerText = reportString;
+
+        // --- 原有逻辑继续 ---
         let policyHtml = "";
         switch(userProfile.city) {
             case 'hangzhou': policyHtml = `<div class="policy-box"><strong>📍 地缘红利 (杭州)：</strong> 符合<strong>"鸿鹄汇"</strong>申报条件！可申请最高 50% 算力补贴 + 初创团队资助。</div>`; break;
@@ -484,34 +574,15 @@
             default: policyHtml = `<div class="policy-box"><strong>📍 地缘红利：</strong> 建议注册"集群注册"园区获取虚拟地址，或以"灵活就业"身份参保；关注海南/横琴等地的个税与补贴政策，综合优化人力成本。</div>`;
         }
 
-        // --- 全行业覆盖逻辑 ---
-        let industryName = "探索综合型";
         let specificAction = "快速试错不同赛道，利用 AI 低成本验证商业模式";
+        if (userProfile.background === 'tech') specificAction = "将技术服务产品化为 SaaS、API 或标准化插件"; 
+        else if (userProfile.background === 'content') specificAction = "建立多平台分发矩阵，引入 AI 辅助写作与剪辑流"; 
+        else if (userProfile.background === 'sales') specificAction = "打造标准化咨询包/SOP，减少低效的 1 对 1 沟通"; 
+        else if (userProfile.background === 'design') specificAction = "建立可复用素材库，将设计服务转化为模板或课程"; 
+        else if (userProfile.background === 'edu') specificAction = "将隐性经验显性化，开发录播课或高客单价训练营"; 
+        else if (userProfile.background === 'ecommerce') specificAction = "优化选品与供应链流程，引入客服与订单处理自动化"; 
+        else if (userProfile.background === 'pro') specificAction = "建立案例库与自动获客漏斗，提升单位时间产出"; 
 
-        if (userProfile.background === 'tech') { 
-            industryName = "技术驱动型"; 
-            specificAction = "将技术服务产品化为 SaaS、API 或标准化插件"; 
-        } else if (userProfile.background === 'content') { 
-            industryName = "内容创作型"; 
-            specificAction = "建立多平台分发矩阵，引入 AI 辅助写作与剪辑流"; 
-        } else if (userProfile.background === 'sales') { 
-            industryName = "顾问销售型"; 
-            specificAction = "打造标准化咨询包/SOP，减少低效的 1 对 1 沟通"; 
-        } else if (userProfile.background === 'design') { 
-            industryName = "创意设计型"; 
-            specificAction = "建立可复用素材库，将设计服务转化为模板或课程"; 
-        } else if (userProfile.background === 'edu') { 
-            industryName = "知识付费型"; 
-            specificAction = "将隐性经验显性化，开发录播课或高客单价训练营"; 
-        } else if (userProfile.background === 'ecommerce') { 
-            industryName = "电商贸易型"; 
-            specificAction = "优化选品与供应链流程，引入客服与订单处理自动化"; 
-        } else if (userProfile.background === 'pro') { 
-            industryName = "专业服务型"; 
-            specificAction = "建立案例库与自动获客漏斗，提升单位时间产出"; 
-        }
-
-        // --- 阶段判定 (带空值保护) ---
         const stageText = (!userProfile.income || userProfile.income === 'start') ? '启动期 (0-1)' : '成长/规模化期 (1-10)';
 
         let actionHtml = "";
@@ -528,7 +599,6 @@
             bookHtml = `📖 <strong>高阶路径：</strong><br>1. 第 30 期《规模化》：如何安全地扩大团队/AI<br>2. 第 36 期《税务》：高净值个人的合规筹划<br>3. 第 44 期《冗余》：构建反脆弱的商业系统`;
         }
 
-        // --- 最终渲染 ---
         content.innerHTML = `
             <div class="result-content">
                 <h3>📊 现状诊断</h3>
@@ -542,8 +612,49 @@
         `;
     }
 
+    // --- 新增：复制功能 (已弃用，保留函数结构以防后续需要) ---
+    window.copyReport = function() {
+        // 功能已移除，仅保留空函数
+    };
+
+    window.submitReport = function() {
+        // 用户提供的 Formspree Endpoint
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeerjabr"; 
+        submitToFormspree(FORMSPREE_ENDPOINT);
+    };
+
+    function submitToFormspree(endpoint) {
+        // Add timestamp and subject
+        const dataToSubmit = {
+            _subject: `OPC 测试报告: ${finalReportData.type}`, // 邮件标题
+            ...finalReportData,
+            timestamp: new Date().toLocaleString(),
+            source: 'OPC_Test_Page'
+        };
+
+        // 静默提交，不阻塞 UI
+        fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dataToSubmit)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("您的申请已提交");
+            } else {
+                console.error("Submission failed");
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+
     window.openQRModal = function() {
+        // 1. 打开二维码弹窗
         document.getElementById('qr-modal').style.display = 'flex';
+        // 2. 同时提交数据
+        submitReport();
     };
 
     window.closeQRModal = function(event) {
@@ -555,3 +666,5 @@
 
 </body>
 </html>
+
+
