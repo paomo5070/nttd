@@ -664,40 +664,33 @@
     };
 
     window.submitReport = function() {
-        // 用户提供的 Web3Forms Access Key
+        // 同时调用两个服务，确保数据不丢失
+        // 1. Web3Forms (稳定，额度大)
         const WEB3FORMS_ACCESS_KEY = "f575196b-8fea-46d7-89c1-5abfad385c47";
-        submitToWeb3Forms(WEB3FORMS_ACCESS_KEY);
+        
+        // 2. Formspree (作为备份，额度小)
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeerjabr";
+
+        submitToBothServices(WEB3FORMS_ACCESS_KEY, FORMSPREE_ENDPOINT);
     };
 
-    function submitToWeb3Forms(accessKey) {
-        // 构造提交数据，包含测试结果和客户端信息
-        // Web3Forms 使用 JSON 提交，支持自定义字段
+    function submitToBothServices(web3Key, formspreeUrl) {
+        // 构造提交数据
         const formattedAnswers = userAnswers.map((item, index) => 
             `${index + 1}. ${item.question}\n   答：${item.answer}`
         ).join('\n\n');
 
-        const dataToSubmit = {
-            // Web3Forms 必须字段
-            access_key: accessKey,
+        const commonData = {
             subject: `OPC 测试报告: ${finalReportData.type} (来自 ${clientInfo.ip})`,
-            from_name: "OPC 灵根测试",
-            
-            // 核心报告数据
             type: finalReportData.type,
             industry: finalReportData.industry,
             city: finalReportData.city,
             income: finalReportData.income,
             painPoint: finalReportData.painPoint,
-            
-            // 详细推荐内容
             policy_recommendation: finalReportData.policy,
             action_list: finalReportData.action_list,
             book_path: finalReportData.book_path,
-
-            // 用户详细答题记录 (文本格式)
             detailed_answers: formattedAnswers,
-
-            // 客户端信息
             client_ip: clientInfo.ip,
             client_device: clientInfo.platform,
             client_browser: clientInfo.userAgent,
@@ -705,32 +698,49 @@
             client_language: clientInfo.language,
             client_timezone: clientInfo.timezone,
             session_id: clientInfo.sessionId,
-
             timestamp: new Date().toLocaleString(),
             source: 'OPC_Test_Page'
         };
 
-        // 静默提交，不阻塞 UI
-        fetch("https://api.web3forms.com/submit", {
+        // Web3Forms 特有字段
+        const web3Data = {
+            ...commonData,
+            access_key: web3Key,
+            from_name: "OPC 灵根测试 (Web3Forms)"
+        };
+
+        // Formspree 特有字段
+        const formspreeData = {
+            ...commonData,
+            _subject: commonData.subject + " (Formspree Backup)"
+        };
+
+        // 并发请求
+        const p1 = fetch("https://api.web3forms.com/submit", {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(dataToSubmit)
-        })
-        .then(async (response) => {
-            const json = await response.json();
-            if (response.status === 200) {
-                alert("您的申请已提交");
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(web3Data)
+        });
+
+        const p2 = fetch(formspreeUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formspreeData)
+        });
+
+        // 只要有一个成功就算成功
+        Promise.allSettled([p1, p2]).then(results => {
+            const web3Status = results[0].status === 'fulfilled' && results[0].value.ok;
+            const formspreeStatus = results[1].status === 'fulfilled' && results[1].value.ok;
+
+            if (web3Status || formspreeStatus) {
+                alert("您的申请已提交 (双通道备份)");
+                if (!web3Status) console.warn("Web3Forms failed", results[0]);
+                if (!formspreeStatus) console.warn("Formspree failed (possibly limit reached)", results[1]);
             } else {
-                console.error("Submission failed", json);
-                alert("提交失败，请检查网络或联系管理员。");
+                console.error("Both services failed", results);
+                alert("提交失败，请检查网络。");
             }
-        })
-        .catch(error => {
-            console.error("Network error:", error);
-            alert("提交出错，请稍后再试。");
         });
     }
 
