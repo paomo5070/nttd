@@ -664,21 +664,23 @@
     };
 
     window.submitReport = function() {
-        // 用户提供的 Formspree Endpoint
-        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeerjabr"; 
-        submitToFormspree(FORMSPREE_ENDPOINT);
+        // 用户提供的 Web3Forms Access Key
+        const WEB3FORMS_ACCESS_KEY = "f575196b-8fea-46d7-89c1-5abfad385c47";
+        submitToWeb3Forms(WEB3FORMS_ACCESS_KEY);
     };
 
-    function submitToFormspree(endpoint) {
+    function submitToWeb3Forms(accessKey) {
         // 构造提交数据，包含测试结果和客户端信息
-        // ⚠️ Formspree 对字段长度有限制，过长的 JSON 可能导致提交失败
-        // 我们将详细答题记录格式化为纯文本字符串，而不是 JSON 对象
+        // Web3Forms 使用 JSON 提交，支持自定义字段
         const formattedAnswers = userAnswers.map((item, index) => 
             `${index + 1}. ${item.question}\n   答：${item.answer}`
         ).join('\n\n');
 
         const dataToSubmit = {
-            _subject: `OPC 测试报告: ${finalReportData.type} (来自 ${clientInfo.ip})`,
+            // Web3Forms 必须字段
+            access_key: accessKey,
+            subject: `OPC 测试报告: ${finalReportData.type} (来自 ${clientInfo.ip})`,
+            from_name: "OPC 灵根测试",
             
             // 核心报告数据
             type: finalReportData.type,
@@ -709,18 +711,20 @@
         };
 
         // 静默提交，不阻塞 UI
-        fetch(endpoint, {
+        fetch("https://api.web3forms.com/submit", {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
             },
             body: JSON.stringify(dataToSubmit)
         })
-        .then(response => {
-            if (response.ok) {
+        .then(async (response) => {
+            const json = await response.json();
+            if (response.status === 200) {
                 alert("您的申请已提交");
             } else {
-                console.error("Submission failed", response);
+                console.error("Submission failed", json);
                 alert("提交失败，请检查网络或联系管理员。");
             }
         })
