@@ -664,17 +664,18 @@
     };
 
     window.submitReport = function() {
-        // 同时调用两个服务，确保数据不丢失
-        // 1. Web3Forms (稳定，额度大)
+        // 优先使用 Web3Forms，Formspree 作为备用
         const WEB3FORMS_ACCESS_KEY = "f575196b-8fea-46d7-89c1-5abfad385c47";
-        
-        // 2. Formspree (作为备份，额度小)
         const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeerjabr";
-
-        submitToBothServices(WEB3FORMS_ACCESS_KEY, FORMSPREE_ENDPOINT);
+        
+        // 计数器配置 (仅本地估算，实际以服务端为准)
+        // 注意：这种客户端计数不准确，用户清空缓存就会重置。更稳妥的方式是依赖服务端的返回状态。
+        // 但既然没有后端，我们只能尽量做简单的故障转移。
+        
+        submitTiered(WEB3FORMS_ACCESS_KEY, FORMSPREE_ENDPOINT);
     };
 
-    function submitToBothServices(web3Key, formspreeUrl) {
+    function submitTiered(web3Key, formspreeUrl) {
         // 构造提交数据
         const formattedAnswers = userAnswers.map((item, index) => 
             `${index + 1}. ${item.question}\n   答：${item.answer}`
@@ -702,45 +703,57 @@
             source: 'OPC_Test_Page'
         };
 
-        // Web3Forms 特有字段
+        // 1. 尝试 Web3Forms
         const web3Data = {
             ...commonData,
             access_key: web3Key,
             from_name: "OPC 灵根测试 (Web3Forms)"
         };
 
-        // Formspree 特有字段
-        const formspreeData = {
-            ...commonData,
-            _subject: commonData.subject + " (Formspree Backup)"
-        };
-
-        // 并发请求
-        const p1 = fetch("https://api.web3forms.com/submit", {
+        fetch("https://api.web3forms.com/submit", {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(web3Data)
-        });
-
-        const p2 = fetch(formspreeUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formspreeData)
-        });
-
-        // 只要有一个成功就算成功
-        Promise.allSettled([p1, p2]).then(results => {
-            const web3Status = results[0].status === 'fulfilled' && results[0].value.ok;
-            const formspreeStatus = results[1].status === 'fulfilled' && results[1].value.ok;
-
-            if (web3Status || formspreeStatus) {
-                alert("您的申请已提交 (双通道备份)");
-                if (!web3Status) console.warn("Web3Forms failed", results[0]);
-                if (!formspreeStatus) console.warn("Formspree failed (possibly limit reached)", results[1]);
+        })
+        .then(async (response) => {
+            const json = await response.json();
+            if (response.status === 200 && json.success) {
+                // Web3Forms 成功
+                alert("您的申请已提交");
+                // 可以在这里简单记录使用次数到 localStorage (仅供参考)
+                let usage = parseInt(localStorage.getItem('web3_usage') || '0');
+                localStorage.setItem('web3_usage', usage + 1);
             } else {
-                console.error("Both services failed", results);
-                alert("提交失败，请检查网络。");
+                throw new Error("Web3Forms failed: " + JSON.stringify(json));
             }
+        })
+        .catch(error => {
+            console.warn("Web3Forms error, trying Formspree backup...", error);
+            
+            // 2. Web3Forms 失败，启用 Formspree 备份
+            const formspreeData = {
+                ...commonData,
+                _subject: commonData.subject + " (Formspree Backup)"
+            };
+
+            fetch(formspreeUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formspreeData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert("您的申请已提交 (备份通道)");
+                    // 如果这是由于 Web3Forms 额度不足触发的，邮件里会看到 Formspree Backup 字样
+                } else {
+                    console.error("All services failed", response);
+                    alert("提交失败，请检查网络或联系管理员。");
+                }
+            })
+            .catch(err => {
+                console.error("Backup service error:", err);
+                alert("提交出错，请稍后再试。");
+            });
         });
     }
 
